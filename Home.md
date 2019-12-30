@@ -1,0 +1,131 @@
+Welcome to the command-origin-dictionary wiki!
+
+## リポジトリ名について
+- アンダースコアよりもダッシュの方がキーストロークが節約できるという理論に納得してダッシュでつなぐ方式にしました。(https://stackoverflow.com/questions/11947587/is-there-a-naming-convention-for-git-repositories)
+
+## Githubリポジトリの作成
+- 適当に。
+
+## Laravel プロジェクトの作成
+リポジトリ名と同じにした。そこそこ時間かかる。
+`composer create-project --prefer-dist laravel/laravel command-origin-dictionary`  
+バージョン確認してみる。
+`php artisan -V`  
+`Laravel Framework 6.9.0`  
+
+
+## Githubとの接続
+`echo "# command-origin-dictionary" >> README.md`  
+`git init`  
+`git add -A`  
+`git commit -m "first commit"`  
+`git remote add origin git@github.com:SANOHIKARU/command-origin-dictionary.git`  
+`git push -u origin master`  
+
+## 環境設定
+`php artisan key:generate`
+
+### config/app.php
+` 'timezone' => 'Asia/Tokyo',`  
+`    'locale' => 'ja',`  
+
+### ここまでの参考文献
+(インストール 6.x Laravel https://readouble.com/laravel/6.x/ja/installation.html)  
+(Laravel 5.6 のインストール – ララ帳
+https://laravel10.wordpress.com/2015/02/13/laravel%e3%81%ae%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab/)  
+
+## ローカルでLaravel アプリの実行、表示確認
+### Homestead.yaml
+`sites:`  
+    - map: cod.local`  
+      to: /home/vagrant/code/command-origin-dictionary/public`
+仮想マシンのNginx設定を更新するため、vagrant reload --provisionを再実行する必要があります。 5分くらい(17:39~44)。
+`vagrant reload --provision`
+
+### C:\Windows\System32\drivers\etc\hosts
+`192.168.10.10  cod.local`
+
+#### 参考
+Laravel Homestead 6.x Laravel  
+https://readouble.com/laravel/6.x/ja/homestead.html
+
+## herokuにアプリ作成！
+はやめにherokuアプリ作ってきます。(フリーダイノの使いすぎで、来月にならないと機能不可)  
+### herokuアプリ作成　
+`heroku create command-origin-dictionary --buildpack heroku/php`
+### gitにherokuのリポジトリを登録
+`heroku git:remote -a command-origin-dictionary`
+### Heroku Procfileを作成する
+`touch Procfile`  
+以下の内容を追記します。
+`web: vendor/bin/heroku-php-apache2 public/`  
+### [MySQL 要注意] varchar型の文字数を191に制限する  
+これを設定していないとherokuでmysqlを使ってマイグレーションするときにエラーが発生して解決させるために非常に労力がかかります。  
+#### app/Providers/AppServiceProvider.php
+`use Illuminate\Support\Facades\Schema;`  
+`public function boot()`  
+`{`  
+`    Schema::defaultStringLength(191);`  
+`}`  
+### herokuのアドオンにcleardbを作成する
+アドオンとしてcleardbを追加します。  
+`heroku addons:add cleardb`  
+### 環境変数の設定
+#### 一括設定(まだ試していません)
+個別設定、いちいちメモったり面倒だったからこれでいけるならハッピーですね。  
+`heroku config:set DB_CONNECTION=pgsql $(heroku config:get DATABASE_URL | awk '{print gensub(/postgres:\/\/(.+):(.+)@(.+):5432\/(.+)/, "DB_USERNAME=\"\\1\" DB_PASSWORD=\"\\2\" DB_HOST=\"\\3\" DB_DATABASE=\"\\4\"", "g")}')`  
+
+#### 個別設定(今までのやり方)
+`heroku config | grep CLEARDB_DATABASE_URL`  
+`# 結果: メモしよう`  
+`CLEARDB_DATABASE_URL: mysql://[ユーザー名]:[パスワード]@[ホスト名]/[データベース名]?reconnect=true
+環境変数の設定`  
+上記の結果を使って環境変数を設定していく。
+`heroku config:set DB_USERNAME=[ユーザー名]`  
+`heroku config:set DB_PASSWORD=[パスワード]`  
+`heroku config:set DB_HOST=[ホスト名]`  
+`heroku config:set DB_DATABASE=[データベース名]`  
+
+### その他の設定。
+`heroku config:set APP_KEY=$(php artisan key:generate --show)`  
+`heroku config:set APP_ENV=heroku`  
+`heroku config:set LANG=ja_JP.UTF-8`  
+`heroku config:set TZ=Asia/Tokyo`  
+
+### マイグレーションも実行しちゃえ
+まだデフォルトのマイグレーションファイルしかないですが、テストだと思って、マイグレーションしちゃおう。(まだpushしてない段階だからデフォルトのやつもないかもしれない。pushしたあとに移動検討。)
+`heroku run php artisan migrate`  
+結果、
+` ▸    Free app running time quota exhausted`  
+来月やります。
+
+### githubとherokuにpushしてみる
+`git add -A`  
+`git commit -m "config"`  
+`git push origin master`  
+`git push heroku master`  
+#### githubとの接続がうまく行かないとき
+``eval `ssh-agent` ``  
+`ssh-add ~/.ssh/id_rsa`  
+### サイトを確認する
+`heroku open`  
+
+### composer installの実行
+composer installの実行が必要かもしれません。これは.gitignoreに/venderが設定されているため、/venderの役割をcomposer.jsonを軸にcomposerに任せようという形みたいです。  
+これやらんとheroku上のアプリがうまく動かないってことな気がします。ローカルは普通に動いています。
+`composer install`  
+もしくは
+`composer update`  
+#### 参考
+Laravelをherokuにデプロイする(データベースはMySQL) - Qiita  
+https://qiita.com/tamappe/items/a175596e9aec725e1d2d  
+Laravelをherokuにデプロイする(データベースはPostgreSQL) - Qiita  
+https://qiita.com/tamappe/items/14a4e6890ecef4d49d1f#%E5%90%84%E7%A8%AE%E8%A8%AD%E5%AE%9A  
+ssh-agentの使い方 - Qiita  
+https://qiita.com/isaoshimizu/items/84ac5a0b1d42b9d355cf  
+
+
+## データベースの作成
+まさかのローカルより先にheroku上のデータベース設定をしてしまった気がする。
+
+
