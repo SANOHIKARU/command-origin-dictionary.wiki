@@ -1,5 +1,10 @@
-Welcome to the command-origin-dictionary wiki!
+Welcome to the command-origin-dictionary wiki!  
 
+## はじめに
+wikiというものの作法というか運用方法はよくわからないのですが、使ったコマンドとかを書きなぐるだけでもやったほうがいいという[記事](https://solodev.io/solo-wiki/)を見た記憶があるので書きなぐってみる。
+
+
+# 環境構築
 ## リポジトリ名について
 - アンダースコアよりもダッシュの方がキーストロークが節約できるという理論に納得してダッシュでつなぐ方式にしました。(https://stackoverflow.com/questions/11947587/is-there-a-naming-convention-for-git-repositories)
 
@@ -127,5 +132,12 @@ https://qiita.com/isaoshimizu/items/84ac5a0b1d42b9d355cf
 
 ## データベースの作成
 まさかのローカルより先にheroku上のデータベース設定をしてしまった気がする。
+
+MYSQL コマンド データベース, ユーザ作成, 権限付与など - HackMD https://hackmd.io/75EA8EvKTXOp-wZUmkro1A?both  
+
+MySQLの命名規則についても調べる。  
+→ データベースオブジェクトの命名規約 - Qiita https://qiita.com/genzouw/items/35022fa96c120e67c637  
+
+
 
 
