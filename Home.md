@@ -137,7 +137,10 @@ MYSQL コマンド データベース, ユーザ作成, 権限付与など - Hac
 
 MySQLの命名規則についても調べる。  
 → データベースオブジェクトの命名規約 - Qiita https://qiita.com/genzouw/items/35022fa96c120e67c637  
-
+MySQLのコマンドまとめ
+→ よく使うMySQLコマンド集 - Qiita  https://qiita.com/CyberMergina/items/f889519e6be19c46f5f4  
+### MySQLへのログイン
+`mysql -u root`  
 ### データベース作成
 `` CREATE DATABASE `command_origin_dictionary` DEFAULT CHARACTER SET utf8; ``  
 ### ユーザ作成
@@ -147,6 +150,21 @@ MySQLの命名規則についても調べる。
 ### データを見る
 `SELECT * FROM emp;`  
 
+### MySQLに登録されているユーザ情報の取得
+`SELECT Host, User, Password FROM mysql.user;`  
+### データベース一覧の取得
+`show databases;`  
+### データベースの選択
+`use command_origin_dictionary;`  
+### テーブル一覧の取得(データベース選択後)
+`show tables;`  
+`show table status;`  
+### カラムの取得
+`show columns from テーブル名;`  
 
+### .env ファイルを編集する  
+`DB_DATABASE=command_origin_dictionary`  
+`DB_USERNAME=command_origin_dictionary`  
+`DB_PASSWORD=command_origin_dictionary`  
 
-
+## データベースマイグレーション
