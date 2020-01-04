@@ -189,3 +189,67 @@ MySQLのコマンドまとめ
 `DB_PASSWORD=command_origin_dictionary`  
 
 ## データベースマイグレーション
+
+`php artisan make:migration create_commands_table --create=commands`  
+`php artisan make:migration create_categories_table --create=categories`  
+### テーブルの設計的な
+- コマンド テーブル (commands)
+    - コマンドID (id)
+    - コマンド名 (name)
+    - 語源の説明 (origin)
+    - コマンドの説明 (description)
+    - カテゴリーID (category_id)
+    - 作成時間 ()
+- カテゴリー テーブル (categories)
+    - カテゴリーID (category_id)
+    - カテゴリー名 (name)
+    - 作成時間 ()
+
+#### 注意点
+- テーブル名は複数形。  
+- スネークケースを使う。
+- 主キーの名前は基本的にはid。でも、テーブルのプライマリ・キーが他のテーブルの ID への外部キーである場合は、xxx_idにします。
+    -※外部キー：コマンドテーブルのcategory_idにはカテゴリーテーブルのcategory_idの中に存在する値しか入れてはいけない(の中から選んで入れてください)。っていう制約。がついている項目が外部キーです。外部キー制約とか。  
+
+NOT NULLについても。
+
+#### 参考
+Laravel5 チュートリアル ブログもどきを作る(8) カテゴリー機能を追加する - Qiita  
+https://qiita.com/yumgoo17/items/f27fd138bf2e59715e48  
+DB スキーマ設計のガイドライン - Qiita  
+https://qiita.com/softark/items/63e68a0172a1d2f92b5c  
+データベースオブジェクトの命名規約 - Qiita  
+https://qiita.com/genzouw/items/35022fa96c120e67c637  
+外部キー (foreign key)とは｜「分かりそう」で「分からない」でも「分かった」気になれるIT用語辞典  
+https://wa3.i-3-i.info/word1992.html  
+
+### マイグレーションファイルの作成
+`php artisan make:migration create_commands_table --create=commands`  
+`php artisan make:migration create_categories_table --create=categories`  
+
+モデルを同時に作る方法のほうがいいかも。  
+２つテーブル作るから、両方使ってみましょう！。  
+`php artisan make:model Category --migration`  
+
+
+### マイグレーションファイルの編集
+
+#### 参考
+マイグレーションまとめ(Laravel5) - Qiita  
+https://qiita.com/hththt/items/ae871f59b337f209d1ad  
+Laravel5 チュートリアル ブログもどきを作る(8) カテゴリー機能を追加する - Qiita  
+https://qiita.com/yumgoo17/items/f27fd138bf2e59715e48  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
