@@ -1,5 +1,26 @@
 Welcome to the command-origin-dictionary wiki!  
 
+## 環境(確認方法も)
+### MySQL
+`mysql --version`
+`mysql -V`    
+`mysql  Ver 14.14 Distrib 5.7.27, for Linux (x86_64) using  EditLine wrapper`  
+### Laravel 
+`php artisan -V`  
+`Laravel Framework 6.9.0` 
+
+### Linux
+`cat /etc/issue`  
+ or
+`vagrant@homestead:~/code/command-origin-dictionary$ lsb_release -a`  
+`Ubuntu 18.04.3 LTS \n \l`  
+
+
+
+他になんの情報が必要なのだろう。。
+
+
+
 ## はじめに
 wikiというものの作法というか運用方法はよくわからないのですが、使ったコマンドとかを書きなぐるだけでもやったほうがいいという[記事](https://solodev.io/solo-wiki/)を見た記憶があるので書きなぐってみる。
 
