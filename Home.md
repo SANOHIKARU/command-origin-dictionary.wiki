@@ -130,13 +130,22 @@ ssh-agentの使い方 - Qiita
 https://qiita.com/isaoshimizu/items/84ac5a0b1d42b9d355cf  
 
 
-## データベースの作成
+## データベースの構築
 まさかのローカルより先にheroku上のデータベース設定をしてしまった気がする。
 
 MYSQL コマンド データベース, ユーザ作成, 権限付与など - HackMD https://hackmd.io/75EA8EvKTXOp-wZUmkro1A?both  
 
 MySQLの命名規則についても調べる。  
 → データベースオブジェクトの命名規約 - Qiita https://qiita.com/genzouw/items/35022fa96c120e67c637  
+
+### データベース作成
+`` CREATE DATABASE `command_origin_dictionary` DEFAULT CHARACTER SET utf8; ``  
+### ユーザ作成
+`CREATE USER command_origin_dictionary@localhost IDENTIFIED BY 'command_origin_dictionary';`  
+### 権限付与
+`GRANT ALL ON command_origin_dictionary.* TO command_origin_dictionary@localhost;`  
+### データを見る
+`SELECT * FROM emp;`  
 
 
 
