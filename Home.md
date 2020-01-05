@@ -1,5 +1,9 @@
 Welcome to the command-origin-dictionary wiki!  
 
+
+## はじめに
+wikiというものの作法というか運用方法はよくわからないのですが、使ったコマンドとかを書きなぐるだけでもやったほうがいいという[記事](https://solodev.io/solo-wiki/)を見た記憶があるので書きなぐってみる。
+
 ## 環境(確認方法も)
 ### MySQL
 `mysql --version`
@@ -11,7 +15,7 @@ Welcome to the command-origin-dictionary wiki!
 
 ### Linux
 `cat /etc/issue`  
- or
+ or  
 `vagrant@homestead:~/code/command-origin-dictionary$ lsb_release -a`  
 `Ubuntu 18.04.3 LTS \n \l`  
 
@@ -21,8 +25,6 @@ Welcome to the command-origin-dictionary wiki!
 
 
 
-## はじめに
-wikiというものの作法というか運用方法はよくわからないのですが、使ったコマンドとかを書きなぐるだけでもやったほうがいいという[記事](https://solodev.io/solo-wiki/)を見た記憶があるので書きなぐってみる。
 
 
 # 環境構築
@@ -33,9 +35,10 @@ wikiというものの作法というか運用方法はよくわからないの�
 - 適当に。
 
 ## Laravel プロジェクトの作成
-リポジトリ名と同じにした。そこそこ時間かかる。
+リポジトリ名と同じにした。そこそこ時間かかる。  
 `composer create-project --prefer-dist laravel/laravel command-origin-dictionary`  
-バージョン確認してみる。
+現在のディレクトリ直下にcommand-origin-dictionaryディレクトリが作られます。  
+（バージョン確認してみる。）  
 `php artisan -V`  
 `Laravel Framework 6.9.0`  
 
@@ -235,8 +238,26 @@ https://wa3.i-3-i.info/word1992.html
 ２つテーブル作るから、両方使ってみましょう！。  
 `php artisan make:model Category --migration`  
 
-
 ### マイグレーションファイルの編集
+まず、create_commands_tableについて
+#### create_commands_table
+- コマンド テーブル (commands)
+    - コマンドID (id)
+    - コマンド名 (name)
+    - 語源の説明 (origin)
+    - コマンドの説明 (description)
+    - カテゴリーID (category_id)
+    - 作成時間 ()
+↑↑↑を目指す。
+`    public function up()`
+    `{`
+        `Schema::create('commands', function (Blueprint $table) {`
+            `$table->bigIncrements('id');`
+            `$table->timestamps();`
+        `});`
+    `}`
+
+
 
 #### 参考
 マイグレーションまとめ(Laravel5) - Qiita  
