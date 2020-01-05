@@ -40,13 +40,17 @@ wikiというものの作法というか運用方法はよくわからないの�
 `Laravel Framework 6.9.0`  
 
 
-## Githubとの接続
+## GitHubとの接続
 `echo "# command-origin-dictionary" >> README.md`  
 `git init`  
 `git add -A`  
 `git commit -m "first commit"`  
 `git remote add origin git@github.com:SANOHIKARU/command-origin-dictionary.git`  
 `git push -u origin master`  
+
+#### GitHubとのSSH接続に使うと便利な(?)ssh-agentの起動、設定。  
+``eval `ssh-agent```  
+`ssh-add ~/.ssh/id_rsa`  
 
 ## 環境設定
 `php artisan key:generate`
