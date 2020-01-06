@@ -369,16 +369,26 @@ laravel seederの方法: ディレクトリ構成 | たきもと.com
 https://kengotakimoto.com/post-2794/  
 
 
-## ルーティング編？
+## ルーティング&コントローラ編
+ルーティングとコントローラの設計がわからん。むずい。  
+そのままCategoryControllerとCommandControllerでいいものなのか。  
+管理者用のコントローラは別に作るのか、ごちゃまぜなのか。
+おーん。
 
+//ルーティングは基本コントローラで！
 ### routes/web.php
 
-## コントローラ編？
 
 
 
 
-
+#### 参考
+Laravelでウェブアプリケーションをつくるときのベストプラクティスを探る (1) ルーティング編 - Qiita  
+https://qiita.com/nunulk/items/b95543f5083b73e2f117  
+Laravelでウェブアプリケーションをつくるときのベストプラクティスを探る (2) コントローラー編 - Qiita  
+https://qiita.com/nunulk/items/bcf16e653b9993d85de4  
+Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
+https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
 
 
 
