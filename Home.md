@@ -254,7 +254,7 @@ https://wa3.i-3-i.info/word1992.html
 
 #### database/migrations/2020_01_05_192501_create_commands_table
 
-`        Schema::create('commands', function (Blueprint $table) {`  
+        `Schema::create('commands', function (Blueprint $table) {`  
             `$table->bigIncrements('id');`  
             `//string()はVARCHAR型である。2つ目の引数でサイズを指定できる。`  
             `$table->string('name');`  
@@ -284,7 +284,12 @@ https://wa3.i-3-i.info/word1992.html
 ### マイグレーションの完全リセット  
 migrate:resetコマンドはアプリケーション全部のマイグレーションをロールバックします。  
 `php artisan migrate:reset`  
-
+### リフレッシュ
+マイグレーションのresetと実行を一度に行うコマンドもあります。
+`php artisan migrate:refresh`  
+### seedオプション
+データベースに再度シーディングをかけるには--seedオプションが利用できます。  
+`php artisan migrate:refresh --seed`  
 
 #### 参考
 マイグレーションまとめ(Laravel5) - Qiita  
@@ -293,6 +298,8 @@ Laravel5 チュートリアル ブログもどきを作る(8) カテゴリー機
 https://qiita.com/yumgoo17/items/f27fd138bf2e59715e48  
 Laravel で外部キー制約の onDelete / onUpdate をマイグレーション後に設定する + 論理削除でハマったこと - Qiita  
 https://qiita.com/takf-jp/items/c28c1f7955a804b658f0  
+Laravel Recipes日本語版 | 全てのマイグレーションを再実行・リセットしたい  
+http://recipes.laravel.jp/recipe/46  
 
 ## Eloquentモデル
 読みはエロクエントで良さそうです。
@@ -311,6 +318,50 @@ categoryはマイグレーションファイルと一緒に作ったのでComman
 https://laraweb.net/knowledge/2324/  
 Eloquent：利用の開始 6.x Laravel  
 https://readouble.com/laravel/6.x/ja/eloquent.html  
+
+## テストデータ入れてみる。
+ファクトリはダミーデータの設計書みたいな感じですね。
+### 
+`php artisan make:factory CategoryFactory`  
+#### database/factories/CategoryFactory  
+
+### 
+最初にカテゴリーを作って、そのデータからcategory_idを取ってきて使う！
+`php artisan make:factory CommandFactory`  
+#### database/factories/CommandFactory  
+
+### seeder
+ここではいくつレコードを用意したいか書けばいいだけみたいです。ダミーデータの内容はファクトリの方で書きましたね。
+`php artisan make:seeder CategoriesTableSeeder`  
+`php artisan make:seeder CommandsTableSeeder`  
+#### /database/seeds/CategoriesTableSeeder
+
+#### /database/seeds/CommandsTableSeeder
+
+### DatabaseSeeder.php
+このファイルに書いたseederファイルが実行されます。ここにまとめましょう。
+#### \database\seeds\DatabaseSeeder.php
+
+### シーダの実行
+公式ドキュメントに書いてあるので一応書いておきます。意味はよくわかっていない。
+>>シーダクラスを書き上げたら、Composerのオートローダを再生成するために、dump-autoloadコマンドを実行する必要があります。
+`composer dump-autoload`  
+#### seeder実行  
+`php artisan db:seed`  
+
+
+
+##### 参考
+はじめてのLaravelアプリケーションガイド - Qiita  
+https://qiita.com/Fendo181/items/dece727ea402552fee19  
+データベース：シーディング 6.x Laravel  
+https://readouble.com/laravel/6.x/ja/seeding.html  
+[Laravel5.1]Fakerチートシート - Qiita  
+https://qiita.com/tosite0345/items/1d47961947a6770053af  
+
+[外部キーのseeding方法]：  
+laravel seederの方法: ディレクトリ構成 | たきもと.com  
+https://kengotakimoto.com/post-2794/  
 
 
 ## ルーティング編？
