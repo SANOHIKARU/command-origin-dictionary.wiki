@@ -189,6 +189,10 @@ MySQLのコマンドまとめ
 `show table status;`  
 ### カラムの取得
 `show columns from テーブル名;`  
+### テーブルの削除
+`DROP TABLE commands;`  
+
+---  
 
 ### .env ファイルを編集する  
 `DB_DATABASE=command_origin_dictionary`  
@@ -239,24 +243,47 @@ https://wa3.i-3-i.info/word1992.html
 `php artisan make:model Category --migration`  
 
 ### マイグレーションファイルの編集
-まず、create_commands_tableについて
-#### create_commands_table
-- コマンド テーブル (commands)
-    - コマンドID (id)
-    - コマンド名 (name)
-    - 語源の説明 (origin)
-    - コマンドの説明 (description)
-    - カテゴリーID (category_id)
-    - 作成時間 ()
-↑↑↑を目指す。
-`    public function up()`
-    `{`
-        `Schema::create('commands', function (Blueprint $table) {`
-            `$table->bigIncrements('id');`
-            `$table->timestamps();`
-        `});`
-    `}`
+ categoryがcommandの親になるため、最初にcategoriesテーブルから準備する。
+#### database/migrations/2020_01_05_191330_create_categories_table
 
+        `Schema::create('categories', function (Blueprint $table) {`  
+            `$table->bigIncrements('category_id');`  
+            `$table->string('name');`  
+            `$table->timestamps();`  
+        `});`  
+
+#### database/migrations/2020_01_05_192501_create_commands_table
+
+`        Schema::create('commands', function (Blueprint $table) {`  
+            `$table->bigIncrements('id');`  
+            `//string()はVARCHAR型である。2つ目の引数でサイズを指定できる。`  
+            `$table->string('name');`  
+            `$table->text('origin');`  
+            `$table->string('description');`  
+            `$table->bigInteger('category_id')->unsigned();`  
+            `$table->timestamps();`  
+  
+            `// 外部キー制約設定`  
+            `$table->foreign('category_id')`  
+                  `->references('category_id')`  
+                  `->on('categories')`  
+                  `->onDelete('restrict') //削除拒否`  
+                  `->onUpdate('cascade'); //更新同行`  
+        `});`  
+
+
+### マイグレーションの実行
+`php artisan migrate`  
+特定のマイグレーションのみを実行したり、マイグレーションファイルの実行の順番を選ぶことは不可能みたいです。順番を大事にしていることがファイル名にタイムスタンプが押されていることからもわかりますね。  
+今回は間違えて、外部キー制約の子供側であるcommandsテーブル用のファイルを先に作ってしまったので、コピペで作り直しました。
+
+### マイグレーションのロールバック
+最後のマイグレーション操作をロールバックしたい場合は、rollbackコマンドを使います。  
+このロールバックは、最後に「一度に」実行したマイグレーションをまとめて元に戻します。  
+`php artisan migrate:rollback`  
+### マイグレーションの完全リセット  
+migrate:resetコマンドはアプリケーション全部のマイグレーションをロールバックします。  
+`php artisan migrate:reset`  
 
 
 #### 参考
@@ -264,10 +291,33 @@ https://wa3.i-3-i.info/word1992.html
 https://qiita.com/hththt/items/ae871f59b337f209d1ad  
 Laravel5 チュートリアル ブログもどきを作る(8) カテゴリー機能を追加する - Qiita  
 https://qiita.com/yumgoo17/items/f27fd138bf2e59715e48  
+Laravel で外部キー制約の onDelete / onUpdate をマイグレーション後に設定する + 論理削除でハマったこと - Qiita  
+https://qiita.com/takf-jp/items/c28c1f7955a804b658f0  
+
+## Eloquentモデル
+読みはエロクエントで良さそうです。
+### モデルの作成
+categoryはマイグレーションファイルと一緒に作ったのでCommandモデルだけ作ります。頭文字を大文字にするのを忘れないようにしましょう;。
+`php artisan make:model Command`  
+  
+ここではモデルの編集はせず、作成しただけで終了です。  
+しかし何者かよくわからず終わるのは微妙なので、モデルの役割を考えてみる。思い出してみる。  
+モデルの役割：データベースとの橋渡し的な存在。データベースを操ってくれている様に見える。  
+→Laravel 学習帳より
+>一般的にプログラミングにおいてのモデルとは、MVCアーキテクチャの「M」にあたる部分で、データベースとの連携を行う機能を指します。  
+
+#### 参考になりそう
+モデルについて - Laravel学習帳  
+https://laraweb.net/knowledge/2324/  
+Eloquent：利用の開始 6.x Laravel  
+https://readouble.com/laravel/6.x/ja/eloquent.html  
 
 
+## ルーティング編？
 
+### routes/web.php
 
+## コントローラ編？
 
 
 
