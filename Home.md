@@ -53,7 +53,7 @@ wikiというものの作法というか運用方法はよくわからないの�
 
 #### GitHubとのSSH接続に使うと便利な(?)ssh-agentの起動、設定。  
 ``eval `ssh-agent```  
-`ssh-add ~/.ssh/id_rsa`  
+``ssh-add ~/.ssh/id_rsa``  
 
 ## 環境設定
 `php artisan key:generate`
@@ -344,11 +344,14 @@ https://readouble.com/laravel/6.x/ja/eloquent.html
 
 ### シーダの実行
 公式ドキュメントに書いてあるので一応書いておきます。意味はよくわかっていない。
->>シーダクラスを書き上げたら、Composerのオートローダを再生成するために、dump-autoloadコマンドを実行する必要があります。
+>シーダクラスを書き上げたら、Composerのオートローダを再生成するために、dump-autoloadコマンドを実行する必要があります。  
 `composer dump-autoload`  
 #### seeder実行  
 `php artisan db:seed`  
+テストデータの用意出来たあ！
 
+#### マイグレーションのリセットとシーディングの実行(再掲)
+`php artisan migrate:refresh --seed`  
 
 
 ##### 参考
@@ -358,7 +361,9 @@ https://qiita.com/Fendo181/items/dece727ea402552fee19
 https://readouble.com/laravel/6.x/ja/seeding.html  
 [Laravel5.1]Fakerチートシート - Qiita  
 https://qiita.com/tosite0345/items/1d47961947a6770053af  
-
+[PHP] Fakerでランダムなフェイクデータを作成する - Qiita  
+https://qiita.com/Sa2Knight/items/fb82be7551cc84764267  
+  
 [外部キーのseeding方法]：  
 laravel seederの方法: ディレクトリ構成 | たきもと.com  
 https://kengotakimoto.com/post-2794/  
