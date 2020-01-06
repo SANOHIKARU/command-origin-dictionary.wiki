@@ -52,7 +52,7 @@ wikiというものの作法というか運用方法はよくわからないの�
 `git push -u origin master`  
 
 #### GitHubとのSSH接続に使うと便利な(?)ssh-agentの起動、設定。  
-``eval `ssh-agent```  
+``eval `ssh-agent` ``  
 ``ssh-add ~/.ssh/id_rsa``  
 
 ## 環境設定
