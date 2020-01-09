@@ -396,12 +396,15 @@ viewディレクトリのディレクトリ名見てると、views, layoutsと�
 
 ### コントローラ作成
 `php artisan make:controller CategoryController`  
+Categoryモデルからデータを取得して、そのデータをつけてcategory.indexのViewを呼び出す感じを書いた。
 
 ### View作成
 artisanコマンドで作れないらしい。調べてみましょう。  
 手作りするしかないみたいです。  
 `resources/views/layouts/index.blade.php`  
 
+とりあえず適当にmyblogのコードを見ながら、Categoryの内容を表示出来るように書きなぐった。見た目はお粗末。  
+layoutsディレクトリにdefault.blade.phpを作ったり、継承の仕組みは使ってみました。
 
 #### indexとshowの違い、使い分け。
 index: 一覧表示  
@@ -415,11 +418,11 @@ http://igarashikuniaki.net/rails_textbook/crud.html
 hasmanyとかを使うとデータの取得が便利になる！他のモデルと紐付けることで、そのモデルから他のモデルのデータまで取得することが出来るようになる。  
 >Eloquentリレーション入門 - Qiita  
 >https://qiita.com/mtakehara21/items/3cef9d12869d162e1ce9  
+
 上記サイトを参考にCategoryモデルとCommandモデルにhasMany, belongsToを設定。  
 
-
-
-
+## 結果
+cod.local/でCategory一覧の表示に成功。  
 
 #### 参考
 Laravelでウェブアプリケーションをつくるときのベストプラクティスを探る (1) ルーティング編 - Qiita  
@@ -429,7 +432,41 @@ https://qiita.com/nunulk/items/bcf16e653b9993d85de4
 Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
 https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
 
-## 
+## category.createページを作成！
+### 新しいページを作る際の手順参考。
+1. ルーティング  
+2. マイグレーション(省略)  
+3. モデル(省略)  
+4. コントローラ  
+5. ビュー
+
+### ルーティング
+`Route::get('category/create','CategoryController@create')->name('category.create');`  
+### コントローラ
+
+```
+    public function create()
+    {
+        return view('category.create');
+    }
+```  
+
+### ビュー
+[こちらの記事](https://qiita.com/yumgoo17/items/55152da02372dd203bcb)を参考に書く！  
+  
+とりあえずbladeファイルを作成。  
+`touch resources/views/category/create.blade.php`  
+
+CSSの置き場所探しなう。myblogの方はpublicの直下にあった。
+
+
+
+
+#### 参考
+Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
+https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
+Laravel 5.6 で新しいページを作成する手順メモ - uemonのプログラムの忘備録  
+http://fushigi.hatenadiary.com/entry/2018/02/23/094123  
 
 
 
