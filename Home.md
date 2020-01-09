@@ -375,22 +375,24 @@ https://kengotakimoto.com/post-2794/
 管理者用のコントローラは別に作るのか、ごちゃまぜなのか。
 おーん。
 
-//ルーティングは基本コントローラで！
+
 ### ガイドライン ルーティング編 ルール的な
-- ルーティング(?)には原則的にコントローラーを使いましょう
-- ルートには名前をつけましょう
-- ひとつのコントローラーに複数のアクションメソッドがある場合は '名詞.動詞' のルールで名前をつけましょう
+- ルーティング(?)には原則的にコントローラーを使いましょう  
+- ルートには名前をつけましょう(エイリアス。name())  
+- ひとつのコントローラーに複数のアクションメソッドがある場合は '名詞.動詞' のルールで名前をつけましょう( name('category.index') )  
 
 ### ガイドライン コントローラ編
-- アクションメソッド名は動詞にしましょう
-- 単一のアクションメソッドは index にしましょう
+- アクションメソッド名は動詞にしましょう( public function show() )  
+- 単一のアクションメソッドは index にしましょう  
 
 #### コントローラ名を複数形にするか単数形にするかについて。
 Viesファイルは複数刑らしいので、それに合わして複数形にしましょう。  
 複数形派は結構いるっぽいのでまあいいでしょう。  
 やっぱり、複数形をいちいち考えるのだるすぎるので単数形で統一したい気持ち。
 viewディレクトリのディレクトリ名見てると、views, layoutsとか複数形ばっかで困っています。
+結論出ます。
 ### routes/web.php
+`Route::get('/', 'CategoryController@index')->name('category.index');`  
 
 ### コントローラ作成
 `php artisan make:controller CategoryController`  
@@ -400,6 +402,7 @@ artisanコマンドで作れないらしい。調べてみましょう。
 手作りするしかないみたいです。  
 `resources/views/layouts/index.blade.php`  
 
+
 #### indexとshowの違い、使い分け。
 index: 一覧表示  
 show: 個別のページを表示  
@@ -408,12 +411,15 @@ CRUDの基礎とindexアクション
 http://igarashikuniaki.net/rails_textbook/crud.html  
 
 
-
-
 ### モデル！
 hasmanyとかを使うとデータの取得が便利になる！他のモデルと紐付けることで、そのモデルから他のモデルのデータまで取得することが出来るようになる。  
-Eloquentリレーション入門 - Qiita  
-https://qiita.com/mtakehara21/items/3cef9d12869d162e1ce9  
+>Eloquentリレーション入門 - Qiita  
+>https://qiita.com/mtakehara21/items/3cef9d12869d162e1ce9  
+上記サイトを参考にCategoryモデルとCommandモデルにhasMany, belongsToを設定。  
+
+
+
+
 
 #### 参考
 Laravelでウェブアプリケーションをつくるときのベストプラクティスを探る (1) ルーティング編 - Qiita  
@@ -423,7 +429,7 @@ https://qiita.com/nunulk/items/bcf16e653b9993d85de4
 Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
 https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
 
-
+## 
 
 
 
