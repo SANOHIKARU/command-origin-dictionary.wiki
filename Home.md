@@ -35,9 +35,12 @@ wikiというものの作法というか運用方法はよくわからないの�
 - 適当に。
 
 ## Laravel プロジェクトの作成
-リポジトリ名と同じにした。そこそこ時間かかる。  
+リポジトリ名と同じにした。そこそこ時間かかる。18:01~  
 `composer create-project --prefer-dist laravel/laravel command-origin-dictionary`  
 現在のディレクトリ直下にcommand-origin-dictionaryディレクトリが作られます。  
+バージョンを指定する場合はこちら。  
+`composer create-project --prefer-dist "laravel/laravel=5.1.*" command-origin-dictionary`  
+
 （バージョン確認してみる。）  
 `php artisan -V`  
 `Laravel Framework 6.9.0`  
@@ -136,8 +139,8 @@ https://readouble.com/laravel/6.x/ja/homestead.html
 無事成功です。  
 
 ### herokuのログ確認
-'heroku logs -t'  
-'heroku logs --tail'  
+`heroku logs -t`  
+`heroku logs --tail`  
 オプションをつけると、”ストリーミング状態のログが見れる”、”ログ待機状態に出来る”、そうです。なんじゃそりゃ！
 
 
@@ -154,9 +157,9 @@ https://readouble.com/laravel/6.x/ja/homestead.html
 
 ### composer installの実行
 composer installの実行が必要かもしれません。これは.gitignoreに/venderが設定されているため、/venderの役割をcomposer.jsonを軸にcomposerに任せようという形みたいです。  
-これやらんとheroku上のアプリがうまく動かないってことな気がします。ローカルは普通に動いています。
+これやらんとheroku上のアプリがうまく動かないってことな気がします。ローカルは普通に動いています。  
 `composer install`  
-もしくは
+もしくは  
 `composer update`  
 #### 参考
 Laravelをherokuにデプロイする(データベースはMySQL) - Qiita  
@@ -419,6 +422,13 @@ artisanコマンドで作れないらしい。調べてみましょう。
 とりあえず適当にmyblogのコードを見ながら、Categoryの内容を表示出来るように書きなぐった。見た目はお粗末。  
 layoutsディレクトリにdefault.blade.phpを作ったり、継承の仕組みは使ってみました。
 
+#### URL生成の書き方
+url()ではなく、route()で書きました。ガイドライン ルーティング編でエイリアス設定してるのを活かす形。  
+route()の場合、実際のURLが変更されても、エイリアスのおかげでで生きるのが強い、って感じかな。簡単そうだが理解微妙なところ。
+(参考)：[URL生成 5.5 Laravel ](https://readouble.com/laravel/5.5/ja/urls.html)
+`      <a href="{{ route('category.create') }}">`  
+
+
 #### indexとshowの違い、使い分け。
 index: 一覧表示  
 show: 個別のページを表示  
@@ -444,12 +454,16 @@ Laravelでウェブアプリケーションをつくるときのベストプラ�
 https://qiita.com/nunulk/items/bcf16e653b9993d85de4  
 Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
 https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
+URL生成 5.5 Laravel  
+https://readouble.com/laravel/5.5/ja/urls.html  
 
 ## category.createページを作成！
+→ カテゴリーデータを保存する、store が必要になることを忘れていました。  
+どうする？
 ### 新しいページを作る際の手順参考。
 1. ルーティング  
-2. マイグレーション(省略)  
-3. モデル(省略)  
+2. マイグレーション(済)  
+3. モデル(済)  
 4. コントローラ  
 5. ビュー
 
@@ -463,6 +477,23 @@ https://qiita.com/yumgoo17/items/55152da02372dd203bcb
         return view('category.create');
     }
 ```  
+### モデル
+追記必要だったかもしれない。モデル作った時点でかけそうな設定な気がした。！
+#### 割り当て許可の設定
+Eloquent の create で割り当てようとする値は、あらかじめ Eloqunet 側で割り当て許可を与えなくてはいけません。  
+割り当て許可の方法はホワイトリスト方式とブラックリスト方式があります。  
+- ホワイトリスト方式  
+モデルがその属性以外を持ちません。  
+
+`protected $fillable = ['name'];`  
+
+- ブラックリスト方式  
+モデルからその属性が取り除かれます。  
+この場合、存在しないカラムを入力してしまった場合、取り除かれないので、エラーになります。ホワイトリスト方式ならエラーにならず無視されますね。[(参考)](https://qiita.com/takaday/items/74b6891493f587cc6599)  
+`protected $guarded = ['id', 'created_at', 'updated_at'];`  
+
+
+
 
 ### ビュー
 [こちらの記事](https://qiita.com/yumgoo17/items/55152da02372dd203bcb)を参考に書く！  
@@ -480,6 +511,8 @@ Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投
 https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
 Laravel 5.6 で新しいページを作成する手順メモ - uemonのプログラムの忘備録  
 http://fushigi.hatenadiary.com/entry/2018/02/23/094123  
-
-
+モデルについて - Laravel学習帳  
+https://laraweb.net/knowledge/2324/  
+[Laravel 5.7] Eloquent Modelのfillableとguardedの違い - Qiita
+https://qiita.com/takaday/items/74b6891493f587cc6599
 
