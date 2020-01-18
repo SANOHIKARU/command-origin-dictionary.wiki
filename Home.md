@@ -126,11 +126,20 @@ https://readouble.com/laravel/6.x/ja/homestead.html
 `heroku config:set TZ=Asia/Tokyo`  
 
 ### マイグレーションも実行しちゃえ
-まだデフォルトのマイグレーションファイルしかないですが、テストだと思って、マイグレーションしちゃおう。(まだpushしてない段階だからデフォルトのやつもないかもしれない。pushしたあとに移動検討。)
+まだデフォルトのマイグレーションファイルしかないですが、テストだと思って、マイグレーションしちゃおう。(まだpushしてない段階だからデフォルトのやつもないかもしれない。pushしたあとに移動検討。)  
 `heroku run php artisan migrate`  
-結果、
+結果、  
 ` ▸    Free app running time quota exhausted`  
-来月やります。
+来月やります。  
+
+#### 来月やりました。
+無事成功です。  
+
+### herokuのログ確認
+'heroku logs -t'  
+'heroku logs --tail'  
+オプションをつけると、”ストリーミング状態のログが見れる”、”ログ待機状態に出来る”、そうです。なんじゃそりゃ！
+
 
 ### githubとherokuにpushしてみる
 `git add -A`  
@@ -156,6 +165,10 @@ Laravelをherokuにデプロイする(データベースはPostgreSQL) - Qiita
 https://qiita.com/tamappe/items/14a4e6890ecef4d49d1f#%E5%90%84%E7%A8%AE%E8%A8%AD%E5%AE%9A  
 ssh-agentの使い方 - Qiita  
 https://qiita.com/isaoshimizu/items/84ac5a0b1d42b9d355cf  
+heroku のログを見る方法 - Qiita  
+https://qiita.com/pugiemonn/items/c4077958b480eb29878d  
+Herokuでのログ確認方法 - Qiita  
+https://qiita.com/ywatanabe358/items/ba9008bd77872781c91a  
 
 
 ## データベースの構築
