@@ -4,6 +4,18 @@ Welcome to the command-origin-dictionary wiki!
 ## はじめに
 wikiというものの作法というか運用方法はよくわからないのですが、使ったコマンドとかを書きなぐるだけでもやったほうがいいという[記事](https://solodev.io/solo-wiki/)を見た記憶があるので書きなぐってみる。
 
+## マークダウン記法攻略
+### ソースコード
+` ``` `  
+` 「```」で上下を囲んでソースコードを中に入れる！`  
+` ``` `  
+1行の場合は、  
+`` ` 「` `」でソースコードを囲む。` ``
+
+#### 参考
+【Markdown】ソースコードを貼り付けるとき - My Blog  
+http://s-takumi.hatenablog.com/entry/2014/05/18/000959  
+
 ## 環境(確認方法も)
 ### MySQL
 `mysql --version`
