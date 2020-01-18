@@ -35,11 +35,12 @@ wikiというものの作法というか運用方法はよくわからないの�
 - 適当に。
 
 ## Laravel プロジェクトの作成
-リポジトリ名と同じにした。そこそこ時間かかる。18:01~  
+リポジトリ名と同じにした。そこそこ時間かかる。10分!(18:01~11)  
 `composer create-project --prefer-dist laravel/laravel command-origin-dictionary`  
 現在のディレクトリ直下にcommand-origin-dictionaryディレクトリが作られます。  
 バージョンを指定する場合はこちら。  
-`composer create-project --prefer-dist "laravel/laravel=5.1.*" command-origin-dictionary`  
+`composer create-project --prefer-dist laravel/laravel=5.2.* command-origin-dictionary`  
+`composer create-project --prefer-dist laravel/laravel command-origin-dictionary "5.2.*"`  
 
 （バージョン確認してみる。）  
 `php artisan -V`  
@@ -72,9 +73,11 @@ https://laravel10.wordpress.com/2015/02/13/laravel%e3%81%ae%e3%82%a4%e3%83%b3%e3
 
 ## ローカルでLaravel アプリの実行、表示確認
 ### Homestead.yaml
-`sites:`  
-    - map: cod.local`  
-      to: /home/vagrant/code/command-origin-dictionary/public`
+```
+sites:
+    - map: cod.local  
+      to: /home/vagrant/code/command-origin-dictionary/public  
+```
 仮想マシンのNginx設定を更新するため、vagrant reload --provisionを再実行する必要があります。 5分くらい(17:39~44)。
 `vagrant reload --provision`
 
