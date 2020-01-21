@@ -516,6 +516,9 @@ zip解凍するとcss, jsのディレクトリでてくるのでそれがpublic�
 htmlのheadタグの最後に、これを書き足しましょう。  
 layouts/default.blade.phpに書きました。  
 
+＜追記＞
+Jqueryをダウンロードする必要もあるかもです。！
+適当にダウンロードしてみました。
 
 
 #### 参考
@@ -657,10 +660,24 @@ https://qiita.com/qwe001/items/997016be3ca4c7bde47e
 ### ルーティング
 ついでに、カテゴリー一覧ページにリンクつなぎたいです。
 `Route::post('{category}/index','CommandController@index')->name(command.index);`  
+↓ idを送るようにする。名前で行けたらURLきれいだけどまたあとで。
+`Route::get('{category_id}/index','CategoryController@show')->name('category.show');`  
 
 ### モデル
 とりあえずなさそう。カテゴリーIDから紐づくコマンドを引っ張りたいんだけどそこはどうなるか  
 カテゴリーモデルに書きましょう。
+
+```
+public function getCommandList(){
+            $commands = Command::where('category_id', $this->category_id)
+            ->orderBy('id', 'desc')
+            // ->take(10)
+            ->get();
+
+            return $commands;
+    }
+```
+
 
 
 ### コントローラ
@@ -677,6 +694,63 @@ https://qiita.com/qwe001/items/997016be3ca4c7bde47e
 - コントローラにコンストラクタ書いて依存注入ｗとかしてたのが、自分の思ってたやつと全然違った。これいる？
   - コンストラクタインジェクション 依存注入の理解が足りていなかった。
 
+
+```
+
+    /**
+     * 新しいコントローラインスタンスの生成
+     *
+     * @param  Category  $category
+     * @return void
+     */
+    public function __construct(Category $category)
+    {
+        $this->category = $category;
+    }
+
+
+public function show($category_id)
+    {
+        $category = $this->category->find($category_id);
+
+        $commands = $category->getCommandList();
+        $category_name = $category->name;
+
+
+        return view('category.show', compact('commands', 'category_name'));
+    }
+```
+
+### ビュー
+- index.blade.php
+```
+<a href="{{ route('category.show', ['category_id' => $category->category_id,]) }}">
+```
+
+- show.blade.php
+```
+<h2>{{ $category_name }}のコマンド一覧</h2>
+
+    <ul>
+      @forelse ($commands as $command)
+      <li>
+          {{ $command->name }}
+        </a>
+      </li>
+```
+
+
+
+## コマンド作成機能
+
+Navbar - Bootstrap 4.2 - 日本語リファレンス  
+https://getbootstrap.jp/docs/4.2/components/navbar/  
+
+`php artisan make:request CommandRequest`  
+
+
+## コマンド削除機能
+edit画面に突っ込みましょう。
 
 
 
