@@ -415,6 +415,9 @@ https://kengotakimoto.com/post-2794/
 ### ガイドライン コントローラ編
 - アクションメソッド名は動詞にしましょう( public function show() )  
 - 単一のアクションメソッドは index にしましょう  
+- [1コントローラー1アクション - Qiita](https://qiita.com/kawax/items/1e795d162374cf6b0cfa)
+- [コントローラは出来るだけ小さくして、ビジネスロジック(仕様)はモデル書こう。みたいなお話](https://qiita.com/takutokondo/items/955a4967dfac64cdc4a2)　　
+- [コントローラはユーザの操作に基づき、モデルをコントロールするのが仕事。アプリケーションの処理をコントロールするわけではない。](https://www.slideshare.net/MugeSo/mvc-14469802)
 
 #### コントローラ名を複数形にするか単数形にするかについて。
 Viesファイルは複数刑らしいので、それに合わして複数形にしましょう。  
@@ -471,11 +474,15 @@ Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投
 https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
 URL生成 5.5 Laravel  
 https://readouble.com/laravel/5.5/ja/urls.html  
-
+1コントローラー1アクション - Qiita  
+https://qiita.com/kawax/items/1e795d162374cf6b0cfa  
+MVCフレームワークの初心者にありがちなモデル設計の間違い - Qiita  
+https://qiita.com/takutokondo/items/955a4967dfac64cdc4a2  
 ## category.createページを作成！
 → カテゴリーデータを保存する、store が必要になることを忘れていました。  
-どうする？
-### 新しいページを作る際の手順参考。
+どうする？  
+→ 一段落してから、次の回で作ります！
+### 新しいページを作る際の手順[(参考)](http://fushigi.hatenadiary.com/entry/2018/02/23/094123)。
 1. ルーティング  
 2. マイグレーション(済)  
 3. モデル(済)  
@@ -492,6 +499,48 @@ https://readouble.com/laravel/5.5/ja/urls.html
         return view('category.create');
     }
 ```  
+### ビュー
+[こちらの記事](https://qiita.com/yumgoo17/items/55152da02372dd203bcb)を参考に書く！  
+とりあえずbladeファイルを作成。  
+`touch resources/views/category/create.blade.php`  
+#### Bootstrapダウンロード
+普通は元からBootstrapとか入ってるみたいだけど今回はないので、自分でBootstrap入れます。  
+[Bootstrap公式(日本語訳)](https://getbootstrap.jp/docs/4.4/getting-started/introduction/)
+からダウンロードします。ディレクトリはpublicの下です。  
+zip解凍するとcss, jsのディレクトリでてくるのでそれがpublicの下になるような感じです。  
+```
+<link rel="stylesheet" href="{{ asset('/css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('/css/blog.css') }}">
+</head>   
+```
+htmlのheadタグの最後に、これを書き足しましょう。  
+layouts/default.blade.phpに書きました。  
+
+
+
+#### 参考
+Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
+https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
+Laravel 5.6 で新しいページを作成する手順メモ - uemonのプログラムの忘備録  
+http://fushigi.hatenadiary.com/entry/2018/02/23/094123  
+モデルについて - Laravel学習帳  
+https://laraweb.net/knowledge/2324/  
+[Laravel 5.7] Eloquent Modelのfillableとguardedの違い - Qiita
+https://qiita.com/takaday/items/74b6891493f587cc6599
+
+## カテゴリー作成機能を作る。
+store!  
+### 新しいページを作る際の手順[(参考)](http://fushigi.hatenadiary.com/entry/2018/02/23/094123)。
+1. ルーティング  
+2. マイグレーション(済)  
+3. モデル 
+4. コントローラ  
+5. ビュー
+
+### ルーティング
+`Route::get('category/store', 'CategoryController@store')->name('category.store');`  
+
+
 ### モデル
 追記必要だったかもしれない。モデル作った時点でかけそうな設定な気がした。！
 #### 割り当て許可の設定
@@ -507,27 +556,128 @@ Eloquent の create で割り当てようとする値は、あらかじめ Eloqu
 この場合、存在しないカラムを入力してしまった場合、取り除かれないので、エラーになります。ホワイトリスト方式ならエラーにならず無視されますね。[(参考)](https://qiita.com/takaday/items/74b6891493f587cc6599)  
 `protected $guarded = ['id', 'created_at', 'updated_at'];`  
 
-
-
+### コントローラ
+redirect,viewはコントローラから使う、routeとかはビューから。[(参考)](https://qiita.com/sola-msr/items/4f92686d474118d1cceb)  
+POSTの場合、redirectを使う。GETだったらview。[(参考)](https://qiita.com/hamatti/items/c948c0034726397d90d2)  
+```
+    public function store(Request $request)
+    {
+        $category = new Category();
+        $category->name = $request->name;
+        return redirect('/');
+    }
+```
 
 ### ビュー
-[こちらの記事](https://qiita.com/yumgoo17/items/55152da02372dd203bcb)を参考に書く！  
-  
-とりあえずbladeファイルを作成。  
-`touch resources/views/category/create.blade.php`  
+`    <form method="POST" action="{{  route('category.store')  }}">`  
 
-CSSの置き場所探しなう。myblogの方はpublicの直下にあった。
+### バリデーション！
+バリデーションを実装するには"リクエストクラス"ってのを使うのが王道のようです。  
+`php artisan make:request CategoryRequest`  
+そうすると、app/Http/Requests/CategoryRequest.php が作成される。  
+
+```
+public function rules()
+    {
+        return [
+            //
+            "name" => 'required|string|max:255',
+        ];
+```
+CategoryControllerもそれに合わせて変更します。
+`use App\Http\Requests\CategoryRequest;`  
+`    public function store(CategoryRequest $request)`  
+
+### エラーメッセージの表示について[(コピペしました)](https://qiita.com/yumgoo17/items/71c2feb5dd9d0138d74e)  
+viewに貼りました。  
+```
+{{--if 文による条件分岐--}}
+            @if (session('message'))
+                <div class="alert alert-success">
+                    {{--セッションヘルパーを使ってキーを指定して、セッションに保存されたデータを取り出す--}}
+                    {{ session('message') }}
+                </div>
+                <br>
+            @endif
+
+            {{--$errors は Illuminate\Support\MessageBag インスタンスで、エラーメッセージの操作に便利なメソッドを使うことができる--}}
+            {{--バリデートエラーがあった場合は、自動的にエラー内容・メッセージが保存された状態で、元のアドレスにリダイレクトされる--}}
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        {{--foreach 文によるループ--}}
+                        {{--エラーメッセージがあるなら、それを全て取り出して表示--}}
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+```
+
+
+256文字以上の文字列をフォームから送信してみてうまくいくか試しましょう。(256文字以上を送ったときのエラーメッセージの表示はうまくいきませんでした。まじで謎です。バリデーションルールを消すと、Laravelのエラー画面になります。max:255のバリデーションルールを書くと、エラーメッセージ表示されず、同じページにリダイレクト?され、フォームのテキストは保存されずリセット。max:5とかのルールにするとエラーメッセージの表示がうまくいきます。！以上！)  
+何も入力しない、空で送信するのも忘れずに。  
+`２５６文字うぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんぁあぃいぅうぇ`  
+
+### 同名のカテゴリー作成許さない設定募集！→ 重複チェック！
+"uique:テーブル名,カラム"でOK。
+本来はデータベースでユニークキー設定したほうがいいはず。[(参考)](https://www.larajapan.com/2015/09/14/%e9%87%8d%e8%a4%87%e5%9b%9e%e9%81%bf-db%e9%87%8d%e8%a4%87%e3%82%a8%e3%83%a9%e3%83%bc%e3%82%92%e5%88%a9%e7%94%a8/)  
+`            "name" => 'required|string|max:2|unique:categories,name',`  
+また、編集、更新機能のときは自信自身のnameとの重複を感知してしまうということが起きてしまうらしいので、参考のところにおいてある自分自身の重複を避ける方法を追加しましょう。  
+
+### 参考
+Laravel5 チュートリアル ブログもどきを作る(3) ブログ記事を保存する - Qiita  
+https://qiita.com/yumgoo17/items/71c2feb5dd9d0138d74e  
+バリデーション 5.5 Laravel  
+https://readouble.com/laravel/5.5/ja/validation.html  
+Requestクラス作ってバリデーションを実装する - Laravel学習帳  
+https://laraweb.net/knowledge/392/  
+Laravelのフォームリクエストクラスでバリデーションロジックをコントローラから分離する  
+https://www.ritolab.com/entry/41  
+Laravelのバリデーションで指定できる内容をざっくりまとめ直しました。 - Qiita  
+https://qiita.com/fagai/items/9904409d3703ef6f79a2  
+LaravelのRequestを使ったバリデーションで自分自身の重複は無視したいとき - なるの備忘録  
+https://narunaru7638.hatenablog.com/entry/2019/06/12/140134  
+Laravel5のバリデーションの重複チェックで自分自身は除外する方法 - Qiita  
+https://qiita.com/qwe001/items/997016be3ca4c7bde47e  
+
+
+## 語源一覧画面
+見た目は適当でスピード重視でいきましょう。  
+ここまでで、GETのページとPOSTのページ両方作ったきたから、書いてきたこと参考にやればテンポよく進みそう！(進んでほしい。)  
+
+### 新しいページを作る際の手順[(参考)](http://fushigi.hatenadiary.com/entry/2018/02/23/094123)。
+1. ルーティング  
+2. マイグレーション(済)  
+3. モデル 
+4. コントローラ  
+5. ビュー  
+- まずルーティングから！
+### ルーティング
+ついでに、カテゴリー一覧ページにリンクつなぎたいです。
+`Route::post('{category}/index','CommandController@index')->name(command.index);`  
+
+### モデル
+とりあえずなさそう。カテゴリーIDから紐づくコマンドを引っ張りたいんだけどそこはどうなるか  
+カテゴリーモデルに書きましょう。
+
+
+### コントローラ
+`php artisan make:controller CommandController`  
+ルーティングを先に書いてからmake:controllerコマンドを使うとエラーが出るので順番逆のほうが良いかも入れない。とりあえずコメントアウトして実行しました。  
+
+
+- カテゴリーを受け取って、そのカテゴリーに紐づくコマンドを送ってくれるメソッドを作りたい。
+- Categoryモデルでロジックを作る。
+- それを使ってCategoryControllerにメソッドを書く。
+- ルーティングも修正。
+
+- 要は、ビューからルートにID飛ばして、そのIDをコントローラに飛ばして、コントローラがそのID使ってDBからデータ引っ張ってこいよと。
+- コントローラにコンストラクタ書いて依存注入ｗとかしてたのが、自分の思ってたやつと全然違った。これいる？
+  - コンストラクタインジェクション 依存注入の理解が足りていなかった。
 
 
 
 
-#### 参考
-Laravel5 チュートリアル ブログもどきを作る(2) ブログ記事投稿フォームの作成 - Qiita  
-https://qiita.com/yumgoo17/items/55152da02372dd203bcb  
-Laravel 5.6 で新しいページを作成する手順メモ - uemonのプログラムの忘備録  
-http://fushigi.hatenadiary.com/entry/2018/02/23/094123  
-モデルについて - Laravel学習帳  
-https://laraweb.net/knowledge/2324/  
-[Laravel 5.7] Eloquent Modelのfillableとguardedの違い - Qiita
-https://qiita.com/takaday/items/74b6891493f587cc6599
 
