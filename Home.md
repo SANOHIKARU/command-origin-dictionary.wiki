@@ -31,9 +31,16 @@ http://s-takumi.hatenablog.com/entry/2014/05/18/000959
 `vagrant@homestead:~/code/command-origin-dictionary$ lsb_release -a`  
 `Ubuntu 18.04.3 LTS \n \l`  
 
-
-
-他になんの情報が必要なのだろう。。
+### Bootstrap
+”bootstrap.css”というファイルの先頭部分を確認。  
+```
+/*!
+ * Bootstrap v4.3.1 (https://getbootstrap.com/)
+ * Copyright 2011-2019 The Bootstrap Authors
+ * Copyright 2011-2019 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ */
+```
 
 
 
@@ -750,8 +757,30 @@ https://getbootstrap.jp/docs/4.2/components/navbar/
 
 
 ## コマンド削除機能
-edit画面に突っ込みましょう。
+- edit画面に突っ込みましょう。
+- 論理削除機能は今回はパスします。
 
 
+delete, delete_all, destroy, destroy_allについて - Qiita  
+https://qiita.com/kamelo151515/items/0fa7fb15a1d2c1e44db2  
+Laravel5 チュートリアル ブログもどきを作る(5) ブログ記事を削除する - Qiita
+https://qiita.com/yumgoo17/items/e51823f1f9f49db82867
 
+## カテゴリー編集機能
+- Bootstrap4でアイコンを使うために、FontAwesomeを読み込みます
 
+### FontAwesome
+[Font Awesomeの公式サイト](https://fontawesome.com/)からすぐに使えるわけではなく、メールアドレスでアカウント登録して名前も入力して、やっとコードがでてきました。これをheadタグの適当なところに入れましょう。  
+`<script src="https://kit.fontawesome.com/824b56a7d3.js" crossorigin="anonymous"></script>`  
+
+IconページからFree押して検索しましょう。  
+あとは気に入ったアイコンをクリックして、HTMLコードをコピーして貼り付けるだけ！  
+↓細かい設定など参考
+【保存版】Font Awesomeの使い方：Webアイコンフォントを使おう  
+https://saruwakakun.com/html-css/basic/font-awesome  
+  
+- バリデーションで自分のidを更新するときにunique制約が発動しちゃって大変、みたいな話があったが、今回は問題なかった。
+
+## 削除機能
+Laravel：削除実行前に確認画面を表示させる│多店舗展開ECシステム開発日誌  
+https://qol-kk.com/wp2/blog/2019/03/28/post-1174/  
