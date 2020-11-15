@@ -16,6 +16,24 @@ wikiというものの作法というか運用方法はよくわからないの�
 【Markdown】ソースコードを貼り付けるとき - My Blog  
 http://s-takumi.hatenablog.com/entry/2014/05/18/000959  
 
+
+
+## VSCode起動からの流れもめもりたい(2020/11/15)
+急にめもります。
+### VSCode
+
+- VSCode起動
+- (フォルダ開いてなかったら、左の方のフォルダを開くから、c01171470e→codeを開くと、編集中ファイルとかが蘇るかもしれません。)
+`cd ~/Homestead/`
+`vagrant up`
+`vagrant ssh`
+- homesteadの世界に入れます。
+- Vagrant終了
+`vagrant halt`
+`exit`
+
+
+
 ## 環境(確認方法も)
 ### MySQL
 `mysql --version`
